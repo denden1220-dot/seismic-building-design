@@ -4,7 +4,7 @@ export const MATERIALS = {
   wood: {
     name: '木條', short: '木',
     E: 9000, ft: 60, fc: 30, density: 0.5, nu: 0.3,
-    section: { type: 'rect', w: 3, t: 3 }, /* Den 2026-12-13：改 3×3 mm（12-10 原為 5×5） */
+    section: { type: 'rect', w: 3, t: 3 }, /* 2026-12-13：改 3×3 mm（12-10 原為 5×5） */
     sample: true /* E、強度、密度尚待老師實測填入 */
   },
   pasta: {
