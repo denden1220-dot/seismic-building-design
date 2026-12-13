@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>抗震建築設計與分析</title>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+</head>
+<body>
+<header class="top">
+  <h1>抗震建築設計與分析</h1>
+  <nav class="topnav" aria-label="功能"><button type="button" id="openSheet">學習單輸出</button><button type="button" id="openSettings">教師設定</button></nav>
+  <p class="disclaimer"><b>靜力預測，與振動台實測會有差異。</b> 教學用簡化模型。
+    <details class="limits"><summary>ⓘ 示意值說明</summary><p id="sampleWarn" class="sample" hidden>木條強度、接點強度與級數 C 值目前是「示意」值，請老師實測或校正後到「教師設定」頁填寫。</p><p id="settingsNote" class="sample" hidden></p><p class="hint">結果是線性等效靜力：無共振、無 P-Δ，偏樂觀。</p></details></p>
+</header>
+<main class="layout" data-pane="design">
+  <aside id="paramsWrap" class="col left" aria-label="參數">
+    <div class="tools card">
+      <label class="row" for="tplSel"><span>範本</span><select id="tplSel" aria-label="範本"></select></label>
+      <p id="tplNote" class="hint"></p>
+      <div class="toolbtns"><button type="button" id="tplApply">載入範本</button><button type="button" id="saveLoad">存檔／讀檔</button><button type="button" id="resetAll">還原預設</button></div>
+    </div>
+    <div id="params"></div>
+  </aside>
+  <section class="col mid" aria-label="結構視圖">
+    <div class="viewbar">
+      <div id="viewTabs" class="tabs" role="group" aria-label="切換視圖"></div>
+      <button type="button" id="resetCam">重設視角</button>
+    </div>
+    <p id="statusLine" class="status" role="status" aria-live="polite"></p>
+    <div class="stage">
+      <div id="view3d" class="view3d"></div>
+      <div id="viewSvg" class="viewsvg" hidden></div>
+    </div>
+    <p id="viewNote" class="note"></p>
+  </section>
+  <nav class="panes" id="panes" aria-label="切換區塊"><button type="button" data-pane="design">參數</button><button type="button" data-rtab="rules">規則</button><button type="button" data-rtab="usage">用量</button><button type="button" data-rtab="analysis">地震</button></nav>
+  <aside class="col right" aria-label="檢查與結果">
+    <div class="tabs rtabs" id="rtabs" role="group" aria-label="結果分頁"><button type="button" data-rtab="rules">規則檢查 <span id="rulesBadge" class="badge"></span></button><button type="button" data-rtab="usage">材料用量</button><button type="button" data-rtab="analysis">地震分析</button></div>
+    <section id="rules" class="card"></section>
+    <section id="usage" class="card" hidden></section>
+    <section id="analysis" class="card" hidden></section>
+  </aside>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="sheetView" class="overlay" hidden aria-label="學習單輸出"></div>
+<div id="settingsView" class="overlay" hidden aria-label="教師設定"></div>
+<dialog id="saveDlg" aria-label="存檔與讀檔"></dialog>
+<dialog id="askDlg" aria-label="確認"></dialog>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
